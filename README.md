@@ -8,7 +8,13 @@ scored differently from one that guesses.
 
 ## Use it
 
-Install from this folder with `pip install .`, then:
+Install it:
+
+```
+pip install git+https://github.com/tuifvhfe0itr3hpib/chartscore
+```
+
+Then:
 
 ```python
 from chartscore import score
