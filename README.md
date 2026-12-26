@@ -34,6 +34,25 @@ chartscore predicted.json true.json
 A chart missing from the predictions counts as rejected, so all its values are
 unanswered. Add `--json` for output another program can read.
 
+## See the mistakes
+
+A score tells you how often a reader fails. This makes a web page that shows which
+charts it fails on, worst first:
+
+```
+chartscore-report predicted.json charts
+```
+
+![A chart beside a table of true values, the reader's answers and the results](docs/report.png)
+
+The example uses made-up answers, not a real reader.
+
+`charts` is a folder with the images in `images/`, each named after its chart,
+such as `chart1.png`. The true values come from `true.json` in that folder, or
+from the `labels/` folder that
+[barsynth](https://github.com/tuifvhfe0itr3hpib/barsynth) writes. The page works
+offline and contains the images, so think before you share it.
+
 ## What the numbers mean
 
 | Number | Meaning |
