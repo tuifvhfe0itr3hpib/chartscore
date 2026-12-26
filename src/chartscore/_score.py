@@ -105,7 +105,7 @@ def score(predicted: Mapping[str, float | None], true: Mapping[str, float]) -> S
         for label, value in points.items():
             if value is None and name == "predicted":
                 continue
-            if value is None or not math.isfinite(value):
+            if value is None or not _is_finite(value):
                 raise ValueError(f"{name} value for {label!r} is not a finite number")
 
     guesses, answers = list(predicted), list(true)
@@ -170,6 +170,13 @@ def summarise(scores: Iterable[Score]) -> Summary:
         median_error=median(errors) if errors else None,
         f1=sum(s.f1 for s in scores) / len(scores),
     )
+
+
+def _is_finite(value: float) -> bool:
+    try:
+        return math.isfinite(value)
+    except OverflowError:  # a whole number too large for a float
+        return False
 
 
 def _close(errors: list[float], tolerance: float) -> int:

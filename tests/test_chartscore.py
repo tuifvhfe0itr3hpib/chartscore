@@ -69,7 +69,7 @@ def test_nothing_predicted_and_nothing_to_find():
     assert score({"Jan": 1}, {}).f1 == 0
 
 
-@pytest.mark.parametrize("bad", [float("nan"), float("inf")])
+@pytest.mark.parametrize("bad", [float("nan"), float("inf"), 10**400])
 def test_non_finite_values_are_refused(bad):
     with pytest.raises(ValueError, match="Jan"):
         score({"Jan": bad}, {"Jan": 1})
@@ -118,3 +118,9 @@ def test_command_line_explains_bad_input(tmp_path, capsys, data):
     true = write(tmp_path / "true.json", {"a": {"Jan": 10}})
     assert main([write(tmp_path / "predicted.json", data), true]) == 1
     assert capsys.readouterr().err.startswith("chartscore: ")
+
+
+def test_deeply_nested_file_is_refused(tmp_path, capsys):
+    (tmp_path / "bad.json").write_text("[" * 200_000)
+    assert main([str(tmp_path / "bad.json"), str(tmp_path / "bad.json")]) == 1
+    assert "nested too deeply" in capsys.readouterr().err

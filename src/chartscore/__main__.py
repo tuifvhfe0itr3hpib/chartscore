@@ -43,7 +43,10 @@ def main(argv: list[str] | None = None) -> int:
 
 
 def _load(path: Path) -> dict[str, dict[str, float | None]]:
-    data = json.loads(path.read_text(encoding="utf-8"))
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except RecursionError:
+        raise ValueError(f"{path} is nested too deeply") from None
     if not isinstance(data, dict) or not all(isinstance(points, dict) for points in data.values()):
         raise ValueError(f"{path} must map each chart name to its labels and values")
     for name, points in data.items():
